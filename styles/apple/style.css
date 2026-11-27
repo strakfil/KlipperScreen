@@ -229,13 +229,21 @@ scrollbar slider {
     margin-top: .75em;
 }
 .dialog button label { font-weight: 600; }
-.dialog-error { background-color: @red_tint; }
-.dialog-error label { color: @red; }
-.dialog-warning { background-color: @orange_tint; }
-.dialog-warning label { color: @orange; }
-.dialog-info, .dialog-primary { background-color: @accent; }
-.dialog-info label, .dialog-primary label { color: @on_accent; }
-.dialog-default, .dialog-secondary { background-color: @fill; }
+/* button.dialog-* beats ".dialog button" (otherwise the fill colour wins while the
+   white label stays -> unreadable white-on-grey primary button) */
+.dialog button.dialog-error, button.dialog-error { background-color: @red_tint; }
+.dialog button.dialog-error label, button.dialog-error label { color: @red; }
+.dialog button.dialog-warning, button.dialog-warning { background-color: @orange_tint; }
+.dialog button.dialog-warning label, button.dialog-warning label { color: @orange; }
+.dialog button.dialog-info, .dialog button.dialog-primary,
+button.dialog-info, button.dialog-primary { background-color: @accent; }
+.dialog button.dialog-info label, .dialog button.dialog-primary label,
+button.dialog-info label, button.dialog-primary label { color: @on_accent; }
+.dialog button.dialog-default, .dialog button.dialog-secondary,
+button.dialog-default, button.dialog-secondary { background-color: @fill; }
+.dialog button.dialog-default label, .dialog button.dialog-secondary label { color: @label; }
+.dialog button:active { background-color: @fill_pressed; }
+.dialog button.dialog-info:active, .dialog button.dialog-primary:active { background-color: shade(@accent, 0.85); }
 
 /* ---------- Banners (message popups) ----------------------------------- */
 .message_popup {
