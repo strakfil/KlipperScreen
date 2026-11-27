@@ -411,3 +411,5 @@ button.standby-button, button.standby-button:active { background-color: #000000;
 .standby.standby-night label.standby-secondary { color: rgba(255,69,58,0.55); }
 .macro-row-hidden label { color: @label2; }
 .title_bar label.nav-time { color: @label; font-weight: 600; margin: 0 .5em 0 .2em; }
+button.job-action { min-height: 3.1em; padding: 0 .5em; margin: .25em; border-radius: .9em; }
+button.job-action label { font-weight: 600; }

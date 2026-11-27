@@ -425,16 +425,21 @@ class Panel(ScreenPanel):
             ),
         }
         if self._gtk.icon_palette is not None:
-            # Apple theme: Pause/Resume = tinted accent, Cancel = destructive (red)
-            for key, (role, css) in {"pause": ("accent", "tinted"), "resume": ("accent", "tinted"),
-                                     "cancel": ("red", "destructive")}.items():
-                btn = self.buttons[key]
-                image = btn.get_image()
-                pixbuf = image.get_pixbuf() if image is not None else None
-                if pixbuf is not None:
-                    size = pixbuf.get_width()
-                    btn.set_image(self._gtk.Image(btn.get_name(), size, size, role=role))
-                btn.get_style_context().add_class(css)
+            # Apple theme: compact buttons (icon beside the label) so the print screen fits
+            # under the taller navigation bar; Pause/Resume tinted, Cancel destructive (red)
+            styles = {"pause": ("accent", "tinted"), "resume": ("accent", "tinted"),
+                      "cancel": ("red", "destructive")}
+            size = self._gtk.font_size * 1.5
+            for key, btn in self.buttons.items():
+                if not isinstance(btn, Gtk.Button) or not btn.get_name():
+                    continue
+                role, css = styles.get(key, (None, None))
+                btn.set_image(self._gtk.Image(btn.get_name(), size, size, role=role))
+                btn.set_image_position(Gtk.PositionType.LEFT)
+                btn.set_vexpand(False)
+                btn.get_style_context().add_class("job-action")
+                if css:
+                    btn.get_style_context().add_class(css)
         self.buttons["cancel"].connect("clicked", self.cancel)
         self.buttons["control"].connect("clicked", self._screen._go_to_submenu, "")
         self.buttons["fine_tune"].connect("clicked", self.menu_item_clicked, {"panel": "fine_tune"})
